@@ -12,6 +12,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "finance-app",
+    title: "My Finance App",
+    description:
+      "A user-friendly finance management application for tracking expenses and income.",
+    image: "/images/finance-app.png",
+    tags: ["Next js", "CSS", "JavaScript"],
+    type: "Individual Project",
+    featured: true,
+  },
+  {
     slug: "online-pharmacy",
     title: "Online Pharmacy",
     description:
