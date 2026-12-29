@@ -5,7 +5,7 @@ export default function WildlifeSection() {
     <section className="overflow-hidden bg-sprout py-16 text-canopy-deep lg:py-20">
       <div className="shell">
         <h2 className="section-title max-w-[18ch]">
-          Inspired by nature, built with code.
+          Inspired By Nature, Built With Code.
         </h2>
       </div>
       <PawTrail className="mt-8 w-[680px] max-w-none md:w-full" />

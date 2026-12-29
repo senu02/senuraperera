@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Rosettes from "@/components/common/rosettes";
+import { AnimatedRosettes } from "@/components/common/rosettes";
 
 export default function HeroSection() {
   return (
     <section className="on-dark relative overflow-hidden bg-canopy text-white">
-      <Rosettes className="absolute inset-0 h-full w-full text-canopy-light [mask-image:linear-gradient(to_bottom,transparent_35%,black)] lg:[mask-image:linear-gradient(to_right,transparent_42%,black_75%)]" />
+      <AnimatedRosettes className="absolute inset-0 h-full w-full text-moss [mask-image:linear-gradient(to_bottom,transparent_35%,black)] lg:[mask-image:linear-gradient(to_right,transparent_42%,black_75%)]" />
 
       <div className="shell relative grid items-center gap-12 py-14 lg:min-h-[min(760px,calc(100svh-72px))] lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-16">
         <div>
@@ -41,10 +41,10 @@ export default function HeroSection() {
         </div>
 
         {/* Leaf-shaped frame */}
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-[150px_20px_150px_20px] lg:mr-0">
+        <div className="relative mx-auto aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-[80px_16px_80px_16px] lg:mr-0">
           <Image
-            src="/images/profile.png"
-            alt="Senura Perera smiling in a dark suit, with palm trees and string lights behind"
+            src="/images/senura-full.jpg"
+            alt="Senura Perera smiling in a white shirt and navy tie, holding a black jacket, with greenery behind"
             fill
             preload
             sizes="(min-width: 600px) 420px, 100vw"
