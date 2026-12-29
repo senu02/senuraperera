@@ -45,19 +45,19 @@ export default function Header() {
       <div className="shell flex h-[72px] items-center justify-between">
         <Link href="/" onClick={close} className="flex items-center gap-3">
           <Image
-            src="/images/logo-round.png"
+            src="/images/sp-logo-round.png"
             alt="Senura Perera, home"
-            width={220}
-            height={220}
+            width={184}
+            height={184}
             sizes="56px"
             loading="eager"
             className="h-[52px] w-[52px] md:h-[56px] md:w-[56px]"
           />
           <Image
-            src="/images/logo-name.png"
+            src="/images/sp-logo-name.png"
             alt=""
-            width={642}
-            height={54}
+            width={419}
+            height={32}
             sizes="160px"
             loading="eager"
             className="h-auto w-[140px] md:w-[160px]"

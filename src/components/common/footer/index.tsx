@@ -9,10 +9,10 @@ export default function Footer() {
       <div className="shell flex flex-col items-center gap-8 py-10 lg:flex-row lg:justify-between">
         <Link href="/">
           <Image
-            src="/images/logo-full.png"
+            src="/images/sp-logo-full.png"
             alt="Senura Perera. Inspired by nature, built with code."
-            width={753}
-            height={521}
+            width={440}
+            height={346}
             sizes="210px"
             className="h-auto w-[190px] md:w-[210px]"
           />
