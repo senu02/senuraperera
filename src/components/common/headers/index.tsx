@@ -43,16 +43,24 @@ export default function Header() {
   return (
     <header className="on-dark sticky top-0 z-50 bg-canopy text-white">
       <div className="shell flex h-[72px] items-center justify-between">
-        <Link href="/" onClick={close}>
-          {/* The logo file has a black background; screen blending drops it. */}
+        <Link href="/" onClick={close} className="flex items-center gap-3">
           <Image
-            src="/images/senuralogo.jpg"
+            src="/images/logo-round.png"
             alt="Senura Perera, home"
-            width={1409}
-            height={591}
-            sizes="110px"
+            width={220}
+            height={220}
+            sizes="56px"
             loading="eager"
-            className="h-[44px] w-auto mix-blend-screen"
+            className="h-[52px] w-[52px] md:h-[56px] md:w-[56px]"
+          />
+          <Image
+            src="/images/logo-name.png"
+            alt=""
+            width={642}
+            height={54}
+            sizes="160px"
+            loading="eager"
+            className="h-auto w-[140px] md:w-[160px]"
           />
         </Link>
 
