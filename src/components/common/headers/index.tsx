@@ -1,163 +1,94 @@
 "use client";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import TopHeader from "./topHeader";
-import FixedHeader from "./fixedHeader";
-import HamburgerMenu from "./hamburgerMenu";
-import HamburgerMenuMobile from "./hamburgerMenu/mobile";
+import { Menu, X } from "lucide-react";
+import { navLinks } from "@/lib/data/site";
 
-type NavigationItem = {
-  label: string;
-  href: string;
-  submenu?: NavigationItem[];
-};
-
-type Props = {
-  navigationData?: NavigationItem[];
-  logoSrc?: string;
-  onOpenModal?: () => void;
-};
-
-export default function HeaderClient({
-  navigationData,
-  logoSrc,
-  onOpenModal,
-}: Props) {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Header() {
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const isRoot = pathname === "/";
+  const close = () => setOpen(false);
 
-  // Debounced scroll + MutationObserver
   useEffect(() => {
-    let scrollTimer: NodeJS.Timeout;
-
-    const checkHeaderState = () => {
-      const isScrolled = window.scrollY > 100;
-      const hasFixedHeaderClass =
-        document.body.classList.contains("force-fixed-header");
-      const shouldShowFixed = isScrolled || hasFixedHeaderClass;
-      if (shouldShowFixed !== scrolled) {
-        setScrolled(shouldShowFixed);
-      }
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
     };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
-    const handleScroll = () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(checkHeaderState, 10);
-    };
-
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (
-          mutation.type === "attributes" &&
-          mutation.attributeName === "class"
-        ) {
-          checkHeaderState();
-        }
-      });
-    });
-
-    observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-
-    checkHeaderState();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      observer.disconnect();
-      clearTimeout(scrollTimer);
-    };
-  }, [scrolled]);
-
-  // Lock body scroll when menu is open
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "unset";
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [menuOpen]);
-
-  // Close menu on route change
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  const toggleMenu = () => setMenuOpen((prev) => !prev);
-  const closeMenu = () => setMenuOpen(false);
+  const links = navLinks.map((item) => {
+    const active =
+      pathname === item.href ||
+      (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={close}
+        aria-current={active ? "page" : undefined}
+        className={`flex min-h-[44px] items-center text-[17px] font-medium underline-offset-8 decoration-2 decoration-sprout hover:text-sprout ${
+          active ? "text-white underline" : "text-mist"
+        }`}
+      >
+        {item.label}
+      </Link>
+    );
+  });
 
   return (
-    <>
-      {/* ── Header bar ── */}
-      {!isRoot ? (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-black">
-          <FixedHeader
-            toggleSideMenu={toggleMenu}
-            navigation={navigationData}
-            logoSrc={logoSrc}
-            onOpenModal={onOpenModal}
+    <header className="on-dark sticky top-0 z-50 bg-canopy text-white">
+      <div className="shell flex h-[72px] items-center justify-between">
+        <Link href="/" onClick={close}>
+          {/* The logo file has a black background; screen blending drops it. */}
+          <Image
+            src="/images/senuralogo.jpg"
+            alt="Senura Perera, home"
+            width={1409}
+            height={591}
+            sizes="110px"
+            loading="eager"
+            className="h-[44px] w-auto mix-blend-screen"
           />
-        </header>
-      ) : (
-        <>
-          <AnimatePresence>
-            {!scrolled && (
-              <motion.header
-                className="absolute top-0 left-0 right-0 w-full z-50"
-                initial={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
-              >
-                <TopHeader
-                  toggleSideMenu={toggleMenu}
-                  navigation={navigationData}
-                  logoSrc={logoSrc}
-                />
-              </motion.header>
-            )}
-          </AnimatePresence>
+        </Link>
 
-          <AnimatePresence>
-            {scrolled && (
-              <motion.header
-                className="fixed top-0 left-0 right-0 z-50 bg-black shadow-lg backdrop-blur-sm"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
-              >
-                <FixedHeader
-                  toggleSideMenu={toggleMenu}
-                  navigation={navigationData}
-                  logoSrc={logoSrc}
-                  onOpenModal={onOpenModal}
-                />
-              </motion.header>
-            )}
-          </AnimatePresence>
-        </>
-      )}
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-8">
+          {links}
+          <Link href="/contact-us" className="btn btn-sprout">
+            Contact me
+          </Link>
+        </nav>
 
-      {/* ── Hamburger menus — always rendered on ALL pages ── */}
-      {/* <div className="hidden lg:block">
-        <HamburgerMenu
-          isOpen={menuOpen}
-          onClose={closeMenu}
-          logoSrc={logoSrc}
-        />
-      </div> */}
-
-      <div className="lg:hidden">
-        <HamburgerMenuMobile
-          isOpen={menuOpen}
-          onClose={closeMenu}
-          logoSrc={logoSrc}
-        />
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="-mr-2 flex h-[48px] w-[48px] cursor-pointer items-center justify-center lg:hidden"
+        >
+          {open ? <X size={28} /> : <Menu size={28} />}
+        </button>
       </div>
-    </>
+
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="absolute inset-x-0 top-full border-t border-canopy-light bg-canopy pb-6 pt-3 shadow-xl lg:hidden"
+        >
+          <div className="shell flex flex-col gap-1">
+            {links}
+            <Link href="/contact-us" onClick={close} className="btn btn-sprout mt-3">
+              Contact me
+            </Link>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }

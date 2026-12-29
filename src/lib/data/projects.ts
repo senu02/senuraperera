@@ -7,6 +7,8 @@ export interface Project {
   type: "Group Project" | "Individual Project";
   githubUrl?: string;
   liveUrl?: string;
+  /** Show the whole image instead of cropping it; use for phone screenshots. */
+  imageFit?: "contain";
   featured?: boolean;
 }
 
@@ -17,7 +19,7 @@ export const projects: Project[] = [
     description:
       "A user-friendly finance management application for tracking expenses and income.",
     image: "/images/finance-app.png",
-    tags: ["Next js", "CSS", "JavaScript"],
+    tags: ["Next.js", "CSS", "JavaScript"],
     type: "Individual Project",
     featured: true,
   },
@@ -37,9 +39,9 @@ export const projects: Project[] = [
     description:
       "A vehicle service management system built as a website for a vehicle service center, covering bookings and service tracking.",
     image: "/images/micro-service-center.png",
-    tags: ["React Js", "HTML", "CSS", "JavaScript", "Figma"],
+    tags: ["React", "HTML", "CSS", "JavaScript", "Figma"],
     type: "Group Project",
-    githubUrl: "https://github.com/senu02/MicroService.git",
+    githubUrl: "https://github.com/senu02/MicroService",
     featured: true,
   },
   {
@@ -48,9 +50,9 @@ export const projects: Project[] = [
     description:
       "A smart waste management website that promotes efficient waste disposal and recycling for communities.",
     image: "/images/ecobin.png",
-    tags: ["React Js", "Node.js", "Spring Boot", "JavaScript", "Tailwind CSS"],
+    tags: ["React", "Node.js", "Spring Boot", "JavaScript", "Tailwind CSS"],
     type: "Group Project",
-    githubUrl: "https://github.com/senu02/EcoBin.git",
+    githubUrl: "https://github.com/senu02/EcoBin",
     featured: true,
   },
   {
@@ -59,9 +61,9 @@ export const projects: Project[] = [
     description:
       "A collaborative web-based platform designed for users to share and track skills with peers.",
     image: "/images/learnlab1.png",
-    tags: ["React Js", "Spring Boot", "JavaScript", "Java"],
+    tags: ["React", "Spring Boot", "JavaScript", "Java"],
     type: "Group Project",
-    githubUrl: "https://github.com/RavinduThilinaka/Learn-lab.git",
+    githubUrl: "https://github.com/RavinduThilinaka/Learn-lab",
   },
   {
     slug: "festivo",
@@ -69,9 +71,9 @@ export const projects: Project[] = [
     description:
       "A website built for seamless event planning and management, from scheduling to guest coordination.",
     image: "/images/festivo.png",
-    tags: ["React Js", "HTML", "CSS", "JavaScript", "Tailwind CSS"],
+    tags: ["React", "HTML", "CSS", "JavaScript", "Tailwind CSS"],
     type: "Group Project",
-    githubUrl: "https://github.com/senu02/EventPlan.git",
+    githubUrl: "https://github.com/senu02/EventPlan",
   },
   {
     slug: "mindful-moments",
@@ -79,6 +81,7 @@ export const projects: Project[] = [
     description:
       "A mobile application concept designed to enhance mental well-being through guided mindfulness and meditation practices.",
     image: "/images/mindful1.png",
+    imageFit: "contain",
     tags: ["Figma"],
     type: "Individual Project",
   },
@@ -87,7 +90,8 @@ export const projects: Project[] = [
     title: "Task Master",
     description:
       "A user-friendly task management mobile application designed to help users efficiently organize and track their daily tasks.",
-    image: "/images/task.png",
+    image: "/images/Task.png",
+    imageFit: "contain",
     tags: ["Android Studio"],
     type: "Individual Project",
   },
@@ -97,6 +101,7 @@ export const projects: Project[] = [
     description:
       "A mobile application that enables users to create, view, update, and delete personal notes.",
     image: "/images/taskmaster1.png",
+    imageFit: "contain",
     tags: ["Android Studio", "SQLite"],
     type: "Individual Project",
   },

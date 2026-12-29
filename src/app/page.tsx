@@ -1,17 +1,18 @@
-import Image from "next/image";
-import PortfolioHero from "@/components/custom/sections/heroSection";
-import WorkSection from "@/components/custom/sections/worksSection";
-import ProjectSection from "@/components/custom/sections/projectsSection";
-import TechnologiesSection from "@/components/custom/sections/technologiesSection";
+import HeroSection from "@/components/custom/sections/heroSection";
+import ServicesSection from "@/components/custom/sections/worksSection";
+import ProjectsSection from "@/components/custom/sections/projectsSection";
+import SkillsSection from "@/components/custom/sections/technologiesSection";
+import WildlifeSection from "@/components/custom/sections/wildlifeSection";
 import ContactSection from "@/components/custom/sections/contactSection";
 
 export default function Home() {
   return (
-    <main className="w-full">
-      <PortfolioHero />
-      <WorkSection />
-      <ProjectSection />
-      <TechnologiesSection />
+    <main>
+      <HeroSection />
+      <ServicesSection />
+      <ProjectsSection />
+      <SkillsSection />
+      <WildlifeSection />
       <ContactSection />
     </main>
   );

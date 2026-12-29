@@ -1,32 +1,38 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import type LocomotiveScroll from "locomotive-scroll";
 
-interface props {
-  children: any;
-}
+// Keep in step with scroll-padding-top in globals.css.
+const HEADER_OFFSET = 88;
 
-export default function PageScrollWrapper({ children }: props) {
+/**
+ * Smooth scrolling for the mouse wheel and for links to sections on the same
+ * page. Next.js handles scroll position when moving between pages.
+ */
+export default function PageScrollWrapper({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    let locomotiveScroll: any;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    (async () => {
-      const LocomotiveScroll = (await import("locomotive-scroll")).default;
-      locomotiveScroll = new LocomotiveScroll();
+    let cancelled = false;
+    let scroll: LocomotiveScroll | undefined;
 
-      setTimeout(() => {
-        document.body.style.cursor = "default";
-        window.scrollTo(0, 0);
-      }, 0);
-    })();
+    import("locomotive-scroll").then(({ default: Scroll }) => {
+      // The page may have changed while the library was loading.
+      if (!cancelled) {
+        scroll = new Scroll({
+          // Stop section links just below the 72px sticky header.
+          lenisOptions: { anchors: { offset: -HEADER_OFFSET } },
+        });
+      }
+    });
 
     return () => {
-      if (locomotiveScroll) {
-        locomotiveScroll.destroy();
-      }
+      cancelled = true;
+      scroll?.destroy();
     };
   }, [pathname]);
 
