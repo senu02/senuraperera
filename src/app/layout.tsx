@@ -7,6 +7,7 @@ import {
 import "./globals.css";
 import Header from "@/components/common/headers";
 import Footer from "@/components/common/footer";
+import NewYearPopup from "@/components/common/newYearPopup";
 import PageScrollWrapper from "@/components/common/wrappers/pageScrollWrapper";
 
 const heading = Bricolage_Grotesque({
@@ -57,6 +58,7 @@ export default function RootLayout({
         <Header />
         <PageScrollWrapper>{children}</PageScrollWrapper>
         <Footer />
+        <NewYearPopup />
       </body>
     </html>
   );

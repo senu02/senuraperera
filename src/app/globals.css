@@ -1173,6 +1173,46 @@ body {
   animation: rosette-wave 7s ease-in-out infinite;
 }
 
+/* New Year popup: the card rises in, then leaves burst out around "2027". */
+html:has(.new-year[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: var(--color-canopy-deep); /* the empty scrollbar strip */
+}
+
+.new-year::backdrop {
+  background: rgb(10 35 30 / 0.75);
+}
+
+.new-year[open] {
+  animation: new-year-in 0.45s ease-out;
+}
+
+@keyframes new-year-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.new-year-leaf {
+  position: absolute;
+  left: -9px;
+  top: -18px;
+  width: 18px;
+  max-width: none;
+  height: 36px;
+  transform: translateY(var(--reach));
+  animation: new-year-leaf 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes new-year-leaf {
+  from {
+    opacity: 0;
+    transform: translateY(0) scale(0.2);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rosette-wave {
     animation: none;
