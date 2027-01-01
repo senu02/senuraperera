@@ -7,10 +7,6 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data/site";
 
-// Services is hidden in the header only; the footer still links to it.
-// To bring it back, use navLinks directly.
-const headerLinks = navLinks.filter((item) => item.label !== "Services");
-
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -25,7 +21,7 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const links = headerLinks.map((item) => {
+  const links = navLinks.map((item) => {
     const active =
       pathname === item.href ||
       (item.href !== "/" && pathname.startsWith(`${item.href}/`));
