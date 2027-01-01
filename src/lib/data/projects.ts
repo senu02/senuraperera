@@ -14,6 +14,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "toolnest",
+    title: "ToolNest: Free Online Tools",
+    description:
+      "A website with 42 free online tools, including a QR code generator, CV builder, invoice generator, PDF merger, and currency converter. Anyone can use it without an account.",
+    image: "/images/toolnest-home.png",
+    tags: ["Next.js", "React", "Tailwind CSS"],
+    type: "Individual Project",
+    liveUrl: "https://senuraperera-tool-nest.vercel.app/",
+    featured: true,
+  },
+  {
     slug: "finance-app",
     title: "My Finance App",
     description:
